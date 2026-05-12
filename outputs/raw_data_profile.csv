@@ -1,0 +1,8 @@
+metric,value
+raw_row_count,21293
+raw_column_names,"Date, Time, Transaction, Item"
+duplicate_row_count,1653
+unique_transactions,9531
+unique_items,95
+date_range,2016-10-30 to 2017-04-09
+time_range,01:21:05 to 23:38:41

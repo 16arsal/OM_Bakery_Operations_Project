@@ -1,0 +1,12 @@
+metric,value
+capacity_basis,Peak item records observed for each clock hour
+assumed_capacity_per_staff,25
+normal_hours_staff,1
+morning_peak_and_lunch_peak_staff,2
+highest_demand_hour,11
+highest_hourly_demand,62
+highest_utilization_hour,11
+highest_utilization_percentage,248.0
+capacity_shortage_hours,"10:00, 11:00, 12:00, 15:00, 16:00, 19:00"
+high_utilization_hours,None
+capacity_status_basis,Item records per hour

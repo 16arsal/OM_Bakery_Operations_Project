@@ -1,0 +1,25 @@
+hour,hourly_demand,average_hourly_demand,assumed_capacity_per_staff,current_staff,total_current_capacity,required_staff,utilization_percentage,capacity_gap,additional_staff_needed,capacity_status
+0,0,0.0,25,1,25,0,0.0,-25,0,Underutilized
+1,1,0.01,25,1,25,1,4.0,-24,0,Underutilized
+2,0,0.0,25,1,25,0,0.0,-25,0,Underutilized
+3,0,0.0,25,1,25,0,0.0,-25,0,Underutilized
+4,0,0.0,25,1,25,0,0.0,-25,0,Underutilized
+5,0,0.0,25,1,25,0,0.0,-25,0,Underutilized
+6,0,0.0,25,1,25,0,0.0,-25,0,Underutilized
+7,4,0.15,25,2,50,1,8.0,-46,0,Underutilized
+8,26,4.06,25,2,50,2,52.0,-24,0,Underutilized
+9,35,12.36,25,2,50,2,70.0,-15,0,Balanced
+10,57,16.77,25,2,50,3,114.0,7,1,Capacity Shortage
+11,62,19.51,25,1,25,3,248.0,37,2,Capacity Shortage
+12,52,17.95,25,2,50,3,104.0,2,1,Capacity Shortage
+13,41,16.46,25,2,50,2,82.0,-9,0,Balanced
+14,39,16.6,25,2,50,2,78.0,-11,0,Balanced
+15,37,13.3,25,1,25,2,148.0,12,1,Capacity Shortage
+16,30,8.45,25,1,25,2,120.0,5,1,Capacity Shortage
+17,16,2.31,25,1,25,1,64.0,-9,0,Balanced
+18,21,0.52,25,1,25,1,84.0,-4,0,Balanced
+19,28,0.3,25,1,25,2,112.0,3,1,Capacity Shortage
+20,13,0.14,25,1,25,1,52.0,-12,0,Underutilized
+21,2,0.02,25,1,25,1,8.0,-23,0,Underutilized
+22,6,0.05,25,1,25,1,24.0,-19,0,Underutilized
+23,2,0.02,25,1,25,1,8.0,-23,0,Underutilized

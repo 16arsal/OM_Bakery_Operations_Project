@@ -1,0 +1,18 @@
+metric,value
+total_item_records,20507
+unique_transactions,9465
+active_sales_days,159
+average_daily_demand,128.97
+daily_demand_standard_deviation,45.04
+daily_demand_coefficient_of_variation,0.349
+demand_stability_label,Moderately variable
+busiest_date,2017-02-04
+busiest_date_demand,292
+busiest_hour,11
+busiest_hour_demand,3102
+busiest_weekday,Saturday
+busiest_weekday_demand,4605
+peak_demand_period,Lunch Peak
+peak_demand_period_count,8111
+top_5_items,Coffee (5471); Bread (3325); Tea (1435); Cake (1025); Pastry (856)
+top_5_demand_concentration_percent,59.06

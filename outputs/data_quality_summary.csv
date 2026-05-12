@@ -1,0 +1,2 @@
+raw_rows,cleaned_rows,rows_removed,unique_transactions,unique_items,start_date,end_date,missing_values_removed,duplicate_rows_detected,invalid_item_rows_removed,invalid_datetime_rows_removed,generated_sample_data
+21293,20507,786,9465,94,2016-10-30,2017-04-09,0,1653,786,0,False

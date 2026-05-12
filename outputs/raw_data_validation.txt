@@ -1,0 +1,25 @@
+Raw Dataset Validation
+======================
+Raw row count: 21,293
+Raw column names: Date, Time, Transaction, Item
+
+First 5 rows:
+      Date     Time Transaction          Item
+2016-10-30 09:58:11           1         Bread
+2016-10-30 10:05:34           2  Scandinavian
+2016-10-30 10:05:34           2  Scandinavian
+2016-10-30 10:07:57           3 Hot chocolate
+2016-10-30 10:07:57           3           Jam
+
+Missing value count by column:
+     column  missing_value_count
+       Date                    0
+       Time                    0
+Transaction                    0
+       Item                    0
+
+Duplicate row count: 1,653
+Number of unique transactions: 9531
+Number of unique items: 95
+Date range: 2016-10-30 to 2017-04-09
+Time range: 01:21:05 to 23:38:41

@@ -1,0 +1,10 @@
+check_item,status,notes
+data/bakery_sales_cleaned.csv exists,Pass,Cleaned data file generated from raw transaction data.
+All output CSV files exist,Pass,22 CSV outputs found.
+All chart PNG files exist,Pass,16 required charts found.
+Charts are high-resolution,Pass,"daily_demand_trend.png: 3600x1650px, dpi approx 300; hourly_demand_pattern.png: 3000x1650px, dpi approx 300; weekday_demand.png: 2700x1650px, dpi approx 300; top_10_items.png: 3000x1650px, dpi approx 300; ..."
+All report asset markdown files exist,Pass,7 report assets found.
+final_results_summary.md includes actual numerical findings,Pass,Checked for raw and cleaned row counts.
+"report_tables.md includes real tables, not placeholders",Pass,Checked for populated top-item and analysis tables.
+viva_defense_notes.md includes all five team members,Pass,All five members included.
+README.md mentions real data and synthetic assumptions clearly,Pass,Exact required assumption note checked.
