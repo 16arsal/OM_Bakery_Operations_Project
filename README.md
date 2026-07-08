@@ -106,6 +106,14 @@ Use a priority inventory policy for A-class items, especially Coffee, Bread, Tea
 
 Generated CSV outputs are stored in `outputs/`. Generated chart images are stored in `outputs/charts/`.
 
+### Selected generated visuals
+
+![ABC Pareto chart for bakery item demand](outputs/charts/abc_pareto_chart.png)
+
+![Forecast comparison for actual demand, 3-day moving average, and 7-day moving average](outputs/charts/forecast_comparison.png)
+
+![Reorder point for A-class bakery items](outputs/charts/reorder_point_by_item.png)
+
 Useful chart files include:
 
 - `outputs/charts/abc_pareto_chart.png`
@@ -121,7 +129,10 @@ Useful chart files include:
 
 Report support files are stored in `report_assets/`, including `final_results_summary.md`, `report_tables.md`, `viva_defense_notes.md`, and presentation/report outlines.
 
-The repository also includes `OM_Bakery_Operations_Report.pdf` and `OM_Bakery_Operations_Presentation.pptx` as submission artifacts.
+## Evidence / Report
+
+- [Operations report PDF](OM_Bakery_Operations_Report.pdf) - final written submission artifact.
+- [Presentation deck](OM_Bakery_Operations_Presentation.pptx) - slide deck artifact for the project presentation.
 
 ## Run the Analysis
 
