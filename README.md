@@ -1,36 +1,129 @@
-# Inventory Planning and Demand Forecasting for a Bakery Using Public Transaction Data
+# Bakery Operations Analytics
 
-This university Operations Management project analyzes public bakery transaction data using two main OM tools:
+An Operations Management project that uses public bakery transaction data to analyze product demand, classify inventory priorities, calculate replenishment parameters, and compare short-term moving-average forecasts.
 
-1. **Inventory Analysis**: ABC classification, EOQ, safety stock, and reorder point.
-2. **Forecasting**: 3-day and 7-day moving average demand forecasting.
+The project is framed around two main OM tools:
 
-Capacity planning outputs are retained as supporting appendix analysis only. They are not presented as a main OM tool.
+- Inventory analysis: ABC classification, EOQ, safety stock, and reorder point.
+- Forecasting: 3-day and 7-day moving average demand forecasts.
 
-## Team Members
+Capacity planning files are present in the repository, but they are treated as supporting appendix analysis rather than a third main tool.
 
-| Name | Registration Number | Contribution Area |
-| --- | --- | --- |
-| Bushra Khan | 2022139 | Demand Data and Pattern Summary |
-| Mariam | 2022208 | ABC Classification |
-| Muhammad Arsal | 2022350 | EOQ, Safety Stock, and Reorder Point |
-| Rukh e Zahra | 2022508 | Supporting Capacity Appendix |
-| Zainab Bilal | 2022635 | Forecasting and Final Recommendations |
+## Why This Project Exists
 
-## Dataset Source
+A bakery with uneven item demand needs a practical way to decide which products require the most attention, when to reorder priority items, and how much near-term demand to expect. This project turns transaction-level data into inventory and forecasting outputs that could support weekly production and replenishment planning.
+
+The transaction data is real/public. Cost, lead-time, service-level, holding-rate, and staffing assumptions are synthetic academic assumptions because those internal operating variables are not included in the public dataset.
+
+## Dataset
 
 - Source: Kaggle Dataset: Transactions from a Bakery
 - Link: https://www.kaggle.com/datasets/sulmansarwar/transactions-from-a-bakery
-- Raw data file: `data/bakery_sales_raw.csv`
-- Expected columns: `Date`, `Time`, `Transaction`, `Item`
+- Raw file: `data/bakery_sales_raw.csv`
+- Cleaned file: `data/bakery_sales_cleaned.csv`
+- Raw rows: 21,293
+- Cleaned item records: 20,507
+- Unique transactions: 9,465
+- Unique items: 94
+- Date range: 2016-10-30 to 2017-04-09
 
-The transaction data is real/public, while internal cost and capacity variables are synthetic assumptions for academic Operations Management analysis because they are not included in the public dataset.
+Demand is measured as item records sold. It should not be interpreted as customer count, revenue, or profit.
+
+## Analysis Workflow
+
+```text
+Raw transaction CSV
+  -> clean and standardize date/time/item fields
+  -> summarize demand by item, date, hour, weekday, and period of day
+  -> classify items using ABC analysis
+  -> calculate EOQ, safety stock, and reorder points for A-class items
+  -> compare 3-day and 7-day moving-average demand forecasts
+  -> export CSV tables, charts, report assets, and recommendation files
+```
+
+## Methods and Formulas
+
+### ABC classification
+
+`analysis/03_abc_analysis.py` ranks items by demand count and calculates cumulative demand percentage.
+
+- A-class: cumulative demand percentage <= 80%
+- B-class: cumulative demand percentage <= 95%
+- C-class: remaining items
+
+### EOQ, safety stock, and reorder point
+
+`analysis/04_eoq_rop_analysis.py` applies these calculations to A-class items:
+
+```text
+Average daily demand = demand_count / active_days
+Annual demand = average_daily_demand * 365
+Holding cost per unit = unit_cost * annual_holding_rate
+EOQ = sqrt((2 * annual_demand * ordering_cost) / holding_cost_per_unit)
+Safety stock = z_score * daily_demand_std * sqrt(lead_time_days)
+Reorder point = average_daily_demand * lead_time_days + safety_stock
+```
+
+The file `data/synthetic_operational_assumptions.csv` is generated from stated assumptions and observed demand variation. These assumptions should be replaced with real supplier and inventory data before using the model operationally.
+
+### Moving-average forecasting
+
+`analysis/06_forecasting.py` compares:
+
+- 3-day moving average
+- 7-day moving average
+
+Forecast accuracy is summarized with MAE and MAPE in `outputs/forecast_accuracy_summary.csv`.
+
+## Key Findings From Current Outputs
+
+| Area | Finding |
+| --- | --- |
+| Top five items | Coffee, Bread, Tea, Cake, Pastry |
+| Top five demand share | 59.06% of item demand |
+| Busiest date | 2017-02-04 with 292 item records |
+| Busiest hour | 11:00 with 3,102 item records across the dataset |
+| Busiest weekday | Saturday with 4,605 item records |
+| A-class items | 13 items, representing 13.83% of unique items and 78.61% of demand |
+| Highest EOQ | Coffee, 2,034.88 units |
+| Highest reorder point | Bread, 65.06 units |
+| Better forecast in this run | 7-day moving average |
+
+The 7-day moving average produced lower error in the generated results:
+
+| Method | MAE | MAPE | Evaluated Days |
+| --- | ---: | ---: | ---: |
+| 3-day moving average | 40.85 | 109.53% | 156 |
+| 7-day moving average | 31.73 | 102.97% | 152 |
+
+The MAPE values are high, so the forecast should be treated as a transparent planning baseline rather than a precise demand predictor.
 
 ## Main Recommendation
 
-The bakery should implement a priority inventory policy for A-class items, especially Coffee, Bread, Tea, Cake, and Pastry, using ABC classification with EOQ and reorder-point triggers, supported by a 7-day moving average forecast for weekly production planning.
+Use a priority inventory policy for A-class items, especially Coffee, Bread, Tea, Cake, and Pastry. The current outputs support daily review of A-class items, EOQ-based order quantities, reorder-point triggers, and 7-day moving-average demand as a weekly planning baseline.
 
-## How To Run
+## Charts and Outputs
+
+Generated CSV outputs are stored in `outputs/`. Generated chart images are stored in `outputs/charts/`.
+
+Useful chart files include:
+
+- `outputs/charts/abc_pareto_chart.png`
+- `outputs/charts/eoq_by_item.png`
+- `outputs/charts/reorder_point_by_item.png`
+- `outputs/charts/safety_stock_by_item.png`
+- `outputs/charts/daily_forecast_3_day_ma.png`
+- `outputs/charts/daily_forecast_7_day_ma.png`
+- `outputs/charts/forecast_comparison.png`
+- `outputs/charts/top_10_items.png`
+- `outputs/charts/hourly_demand_pattern.png`
+- `outputs/charts/weekend_vs_weekday_demand.png`
+
+Report support files are stored in `report_assets/`, including `final_results_summary.md`, `report_tables.md`, `viva_defense_notes.md`, and presentation/report outlines.
+
+The repository also includes `OM_Bakery_Operations_Report.pdf` and `OM_Bakery_Operations_Presentation.pptx` as submission artifacts.
+
+## Run the Analysis
 
 Install dependencies:
 
@@ -38,7 +131,7 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-Run the analysis pipeline from the project root:
+Run the full analysis pipeline from the repository root:
 
 ```bash
 python analysis/run_all.py
@@ -50,79 +143,52 @@ Generate report, presentation, viva, context, and quality-check assets:
 python analysis/07_report_assets.py
 ```
 
-## Folder Structure
+## Project Structure
 
 ```text
-analysis/          Python scripts for data cleaning, inventory analysis, forecasting, and supporting analysis
-data/              Raw dataset, cleaned dataset, and synthetic operational assumptions
-outputs/           CSV analysis outputs and final quality check
-outputs/charts/    High-resolution chart PNG files
-report_assets/     Report summary, tables, viva notes, outlines, and checklist
+analysis/          Python scripts for cleaning, demand analysis, ABC, EOQ/ROP, forecasting, and recommendations
+data/              Raw dataset, cleaned dataset, and generated synthetic operational assumptions
+outputs/           CSV outputs and final quality checks
+outputs/charts/    Generated PNG charts
+report_assets/     Tables, summaries, outlines, viva notes, and checklist files
 ```
 
-## Main Outputs
+## Team Contribution Areas
 
-- `data/bakery_sales_cleaned.csv`
-- `data/synthetic_operational_assumptions.csv`
-- `outputs/data_quality_summary.csv`
-- `outputs/daily_demand.csv`
-- `outputs/hourly_demand.csv`
-- `outputs/weekday_demand.csv`
-- `outputs/item_demand.csv`
-- `outputs/monthly_demand.csv`
-- `outputs/period_of_day_demand.csv`
-- `outputs/weekend_vs_weekday_demand.csv`
-- `outputs/abc_classification.csv`
-- `outputs/abc_summary_by_class.csv`
-- `outputs/eoq_reorder_point.csv`
-- `outputs/forecast_results.csv`
-- `outputs/forecast_accuracy_summary.csv`
-- `outputs/recommendation_matrix.csv`
-- `outputs/implementation_plan.csv`
-- `outputs/final_quality_check.csv`
-- Charts in `outputs/charts/`
-- Report assets in `report_assets/`
+| Name | Registration Number | Contribution Area |
+| --- | --- | --- |
+| Bushra Khan | 2022139 | Demand data and pattern summary |
+| Mariam | 2022208 | ABC classification |
+| Muhammad Arsal | 2022350 | EOQ, safety stock, and reorder point |
+| Rukh e Zahra | 2022508 | Supporting capacity appendix |
+| Zainab Bilal | 2022635 | Forecasting and final recommendations |
 
-Supporting appendix outputs:
+## Replace the Dataset
 
-- `outputs/capacity_plan.csv`
-- `outputs/capacity_summary.csv`
+To reuse the pipeline with another bakery transaction dataset, replace `data/bakery_sales_raw.csv` with a CSV containing similar fields. The preparation script supports common variants of `Date`, `Time`, `Transaction`, and `Item` column names.
 
-## OM Tools Used
-
-1. **Inventory Analysis**
-   - ABC inventory classification
-   - EOQ calculation
-   - Safety stock calculation
-   - Reorder point calculation
-2. **Forecasting**
-   - 3-day moving average demand forecasting
-   - 7-day moving average demand forecasting
-
-Demand summaries are used as input evidence for these two tools. Capacity planning is included only as supporting appendix analysis.
-
-## Five-Person Work Division
-
-- Bushra Khan - Demand Data and Pattern Summary
-- Mariam - ABC Classification
-- Muhammad Arsal - EOQ, Safety Stock, and Reorder Point
-- Rukh e Zahra - Supporting Capacity Appendix
-- Zainab Bilal - Forecasting and Final Recommendations
-
-## How To Replace The Dataset
-
-Replace `data/bakery_sales_raw.csv` with another bakery transaction CSV using similar columns. The cleaning script supports common column-name variants such as `Date`, `date`, `Time`, `time`, `Transaction`, `TransactionNo`, `Transaction ID`, `transaction_id`, `Item`, `item`, and `Items`. Then rerun:
+Then rerun:
 
 ```bash
 python analysis/run_all.py
 python analysis/07_report_assets.py
 ```
 
-The preparation script contains fallback sample-data generation only for testing when no raw file exists. For final submission, use the real/public dataset at `data/bakery_sales_raw.csv`.
+`analysis/01_prepare_data.py` contains fallback sample-data generation for testing when no raw file exists. For actual analysis, use a real dataset.
 
 ## Limitations
 
-- Public transaction data does not include internal cost, supplier, lead-time, staffing, preparation-time, waste, or inventory-balance records.
-- EOQ, safety stock, reorder point, and supporting staffing calculations depend on stated synthetic assumptions.
-- Demand is measured by item records, not revenue or profit.
-- Moving average forecasting is useful for short-term planning but does not model holidays, promotions, or special events.
+- The public dataset does not include supplier cost, holding cost, lead time, inventory balance, waste, staffing, or preparation-time records.
+- EOQ, safety stock, reorder point, and capacity calculations depend on synthetic assumptions.
+- Demand is counted as item records, not revenue, profit, or customer visits.
+- Moving averages do not model holidays, promotions, weather, closures, or special events.
+- Duplicate raw rows were detected but not removed because repeated item lines may represent multiple units in the same transaction.
+- Capacity planning is supporting appendix analysis only and should not be presented as a main OM tool.
+
+## Future Improvements
+
+- Replace synthetic cost and lead-time assumptions with real supplier and inventory data.
+- Add revenue or margin data if available.
+- Compare moving averages with seasonal or weekday-aware forecasting methods.
+- Add automated checks that validate generated outputs after each pipeline run.
+- Convert the generated outputs into an interactive dashboard for easier review.
