@@ -9,6 +9,17 @@ The project is framed around two main OM tools:
 
 Capacity planning files are present in the repository, but they are treated as supporting appendix analysis rather than a third main tool.
 
+## Product case study at a glance
+
+| Dimension | Evidence |
+| --- | --- |
+| User decision | Which products deserve the closest review, and what evidence is still missing before changing replenishment policy? |
+| Data boundary | Demand patterns are measured from 21,293 public transaction rows; cost, lead-time, service-level, and staffing inputs are synthetic |
+| My contribution | EOQ, safety-stock, and reorder-point analysis within a five-person coursework team |
+| Product decision | Use ABC analysis to prioritize where validation effort should go; do not treat scenario outputs as production purchasing rules |
+| Critical learning | The 7-day baseline beats the 3-day baseline, but 102.97% MAPE is too high for operational forecasting |
+| Next validation | Replace synthetic assumptions with supplier data and compare a seasonal or weekday-aware forecast against a naive baseline |
+
 ## Why This Project Exists
 
 A bakery with uneven item demand needs a practical way to decide which products require the most attention, when to reorder priority items, and how much near-term demand to expect. This project turns transaction-level data into inventory and forecasting outputs that could support weekly production and replenishment planning.
@@ -98,9 +109,15 @@ The 7-day moving average produced lower error in the generated results:
 
 The MAPE values are high, so the forecast should be treated as a transparent planning baseline rather than a precise demand predictor.
 
-## Main Recommendation
+## Recommendation and decision status
 
-Use a priority inventory policy for A-class items, especially Coffee, Bread, Tea, Cake, and Pastry. The current outputs support daily review of A-class items, EOQ-based order quantities, reorder-point triggers, and 7-day moving-average demand as a weekly planning baseline.
+Use the ABC result to prioritize validation work on A-class items, especially Coffee, Bread, Tea, Cake, and Pastry. Do **not** deploy the current EOQ, safety-stock, reorder-point, or forecast values as purchasing rules yet:
+
+- The replenishment values depend on synthetic cost, lead-time, service-level, and holding assumptions.
+- The 7-day moving average performs better than the 3-day version, but its 102.97% MAPE is too high for reliable operational planning.
+- The next useful decision is to collect real supplier and inventory inputs, then test the proposed policy in a limited pilot against the current process.
+
+The current analysis is decision-support evidence and a validation plan, not a production inventory policy.
 
 ## Charts and Outputs
 
