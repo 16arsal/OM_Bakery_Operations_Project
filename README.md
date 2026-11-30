@@ -1,13 +1,8 @@
-# Bakery Operations Analytics
+# Bakery inventory planning
 
-An Operations Management project that uses public bakery transaction data to analyze product demand, classify inventory priorities, calculate replenishment parameters, and compare short-term moving-average forecasts.
+Which items deserve the closest inventory review? Coffee, bread, tea, cake and pastry account for 59.06% of item demand in the included bakery data. The analysis uses those sales to rank items, then explores reorder points and forecasts using explicitly labeled operating assumptions. Capacity planning is included in the appendix.
 
-The project is framed around two main OM tools:
-
-- Inventory analysis: ABC classification, EOQ, safety stock, and reorder point.
-- Forecasting: 3-day and 7-day moving average demand forecasts.
-
-Capacity planning files are present in the repository, but they are treated as supporting appendix analysis rather than a third main tool.
+[Read the operations report](OM_Bakery_Operations_Report.pdf) · [Inspect the results](outputs/) · [Run the analysis](#run-the-analysis)
 
 ## Product case study at a glance
 
